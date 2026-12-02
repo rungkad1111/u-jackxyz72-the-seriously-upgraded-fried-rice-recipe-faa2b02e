@@ -44,6 +44,12 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(RECIPE)
+    # Verify what actually landed on disk: read it back and hold it to
+    # the same gate the sealed scorer applies (1-1000 UTF-8 characters).
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == RECIPE, "entry.txt on disk differs from the recipe"
+    assert 1 <= len(written) <= 1000, "entry.txt fails the 1-1000 char gate"
     return 0
 
 
